@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Perfil - Sistema Academia{% endblock %}
+
+{% block content %}
+    <div class="card my-5 shadow">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Detalhes do Perfil</h5>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">{{ usuario.nome }}</h5>
+            <p class="card-text text-muted">{{ usuario.email }}</p>
+            <hr>
+            <div class="d-flex justify-content-between">
+                <a href="{{ url_for('editar_perfil', id_usuario=usuario.id) }}" class="btn btn-warning">
+                    <i class="bi bi-pencil-square"></i> Editar Perfil
+                </a>
+                <a href="{{ url_for('excluir_conta') }}" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Excluir Conta
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+

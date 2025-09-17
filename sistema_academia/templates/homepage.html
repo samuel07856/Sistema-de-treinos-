@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Bem-vindo ao Sistema Academia{% endblock %}
+
+{% block content %}
+    <header class="text-center py-5 bg-primary text-white mb-5 rounded-3 shadow-sm">
+        <h1 class="display-1 fw-bold mb-3">Sistema Academia</h1>
+        <p class="lead fs-4">Seu parceiro ideal para gerenciar treinos e alcançar seus objetivos.</p>
+        {% if not current_user.is_authenticated %}
+            <div class="mt-4">
+                <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg me-2"><i class="bi bi-box-arrow-in-right"></i> Entrar</a>
+                <a href="{{ url_for('criar_conta') }}" class="btn btn-light btn-lg"><i class="bi bi-person-plus"></i> Criar Conta</a>
+            </div>
+        {% else %}
+            <div class="mt-4">
+                <a href="{{ url_for('perfil', id_usuario=current_user.id) }}" class="btn btn-outline-light btn-lg me-2"><i class="bi bi-person-gear"></i> Meu Perfil</a>
+                <a href="{{ url_for('listar_treinos') }}" class="btn btn-outline-light btn-lg"><i class="bi bi-list-check"></i> Meus Treinos</a>
+            </div>
+        {% endif %}
+    </header>
+
+    <section class="container mb-5">
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-primary">
+                    <div class="card-body">
+                        <i class="bi bi-speedometer2 display-4 text-primary mb-3"></i>
+                        <h3 class="card-title mb-3">Otimize Seus Treinos</h3>
+                        <p class="card-text">Crie e personalize rotinas de exercícios para atingir seus objetivos com mais eficiência.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-success">
+                    <div class="card-body">
+                        <i class="bi bi-list-stars display-4 text-success mb-3"></i>
+                        <h3 class="card-title mb-3">Registre Seus Exercícios</h3>
+                        <p class="card-text">Acesse um vasto catálogo de exercícios ou adicione os seus próprios para ter controle total.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-info">
+                    <div class="card-body">
+                        <i class="bi bi-award display-4 text-info mb-3"></i>
+                        <h3 class="card-title mb-3">Acompanhe Seu Progresso</h3>
+                        <p class="card-text">Visualize seus treinos e exercícios para monitorar sua evolução e manter a motivação.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

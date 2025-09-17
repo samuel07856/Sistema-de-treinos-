@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Meus Treinos - Sistema Academia{% endblock %}
+
+{% block content %}
+    <h1 class="my-4">Meus Treinos</h1>
+    <a href="{{ url_for('novo_treino') }}" class="btn btn-primary mb-3">Novo Treino</a>
+
+    {% if treinos|length > 0 %}
+        <div class="accordion" id="accordionTreinos">
+            {% for treino in treinos %}
+                <div class="accordion-item mb-3 shadow-sm">
+                    <h2 class="accordion-header" id="heading{{ treino.id }}">
+                        <button class="accordion-button {% if loop.first %}{% else %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ treino.id }}" aria-expanded="{% if loop.first %}true{% else %}false{% endif %}" aria-controls="collapse{{ treino.id }}">
+                            <div class="d-flex w-100 justify-content-between">
+                                <strong>{{ treino.nome }}</strong>
+                                <small class="text-muted mt-1 me-2">{{ treino.exercicios|length }} exercícios</small>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="collapse{{ treino.id }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}" aria-labelledby="heading{{ treino.id }}" data-bs-parent="#accordionTreinos">
+                        <div class="accordion-body">
+                            {% if treino.exercicios %}
+                                <ul class="list-group list-group-flush">
+                                    {% for ex in treino.exercicios %}
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <strong>{{ ex.nome }}</strong><br>
+                                                <small class="text-muted">{{ ex.grupo_muscular }}</small>
+                                            </div>
+                                            <div>
+                                                </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p class="fst-italic text-muted">Nenhum exercício vinculado a este treino ainda.</p>
+                            {% endif %}
+                            <hr class="my-3">
+                            <div class="d-flex justify-content-end">
+                                <a href="{{ url_for('editar_treino', id=treino.id) }}" class="btn btn-sm btn-outline-primary me-2"><i class="bi bi-pencil"></i> Adicionar/Editar Exercícios</a>
+                                <form action="{{ url_for('excluir_treino', id=treino.id) }}" method="POST" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Excluir Treino</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center" role="alert">
+            Nenhum treino cadastrado ainda. Comece a criar o seu primeiro treino!
+        </div>
+    {% endif %}
+{% endblock %}
